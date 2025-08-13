@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dice Roller</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .dice {
+      width: 100px;
+      height: 100px;
+      margin: 20px;
+      background-color: white;
+      border: 4px solid #333;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 5px;
+      justify-content: center;
+      align-items: center;
+      transform: rotate(0deg);
+      transition: transform 0.5s ease;
+    }
+
+    .dot {
+      width: 20px;
+      height: 20px;
+      background-color: #333;
+      border-radius: 50%;
+      display: none;
+    }
+
+    .dot.show {
+      display: block;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 Roll the Dice</h1>
+  <div class="dice" id="dice">
+    <!-- 9 dots, indexed 1 to 9 -->
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
+    <div class="dot" id="d5"></div>
+    <div class="dot" id="d6"></div>
+    <div class="dot" id="d7"></div>
+    <div class="dot" id="d8"></div>
+    <div class="dot" id="d9"></div>
+  </div>
+
+  <button onclick="rollDice()">Roll Dice</button>
+
+  <script>
+    const dotMap = {
+      1: [5],
+      2: [1, 9],
+      3: [1, 5, 9],
+      4: [1, 3, 7, 9],
+      5: [1, 3, 5, 7, 9],
+      6: [1, 3, 4, 6, 7, 9]
+    };
+
+    function rollDice() {
+      const number = Math.floor(Math.random() * 6) + 1;
+      const dots = document.querySelectorAll(".dot");
+
+      dots.forEach(dot => dot.classList.remove("show"));
+
+      dotMap[number].forEach(i => {
+        document.getElementById(`d${i}`).classList.add("show");
+      });
+
+      const dice = document.getElementById("dice");
+      const angle = Math.floor(Math.random() * 360);
+      dice.style.transform = `rotate(${angle}deg)`;
+    }
+
+    // Initialize with a random number
+    rollDice();
+  </script>
+
+</body>
+</html>

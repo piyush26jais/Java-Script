@@ -1,0 +1,53 @@
+body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #b7bab1;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .calculator {
+    width: 300px;
+    background: #d7efdf;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 5px 4px 10px rgba(22, 10, 10, 0.1);
+  }
+
+  #operator{
+    width: 100%;
+  }
+  
+  input[type="number"], select {
+    background-color: antiquewhite;
+    width: 280px;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+  }
+  
+  button {
+    margin-top: 30px;
+    margin-left: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    padding: 10px;
+    font-size: 18px;
+    background: #0c72dfdf;
+    color: rgb(253, 254, 255);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  #result {
+    margin-top: 15px;
+    font-size: 20px;
+  }
+  

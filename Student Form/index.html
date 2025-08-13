@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    .form-container {
+      width: 350px;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    #message {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>🎓 Student Registration</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Full Name" />
+      <input type="number" id="age" placeholder="Age" />
+      <input type="text" id="roll" placeholder="Roll Number" />
+      <button type="submit">Register</button>
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const age = parseInt(document.getElementById("age").value);
+      const roll = document.getElementById("roll").value.trim();
+      const message = document.getElementById("message");
+
+      if (name === "" || isNaN(age) || roll === "") {
+        message.innerText = "Please fill out all fields.";
+        return false;
+      }
+
+      if (!/^[a-zA-Z\s]+$/.test(name)) {
+        message.innerText = "Name must contain only letters.";
+        return false;
+      }
+
+      if (age < 5 || age > 100) {
+        message.innerText = "Please enter a valid age between 5 and 100.";
+        return false;
+      }
+
+      if (!/^[0-9a-zA-Z]+$/.test(roll)) {
+        message.innerText = "Roll number must be alphanumeric.";
+        return false;
+      }
+
+      message.style.color = "green";
+      message.innerText = "✅ Registration Successful!";
+      return false; // Prevent actual form submission
+    }
+  </script>
+</body>
+</html>

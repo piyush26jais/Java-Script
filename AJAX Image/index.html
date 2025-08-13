@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Load Image with AJAX</title>
+  <style>
+    .btn {
+      padding: 10px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 300px;
+      display: none; /* hidden by default */
+    }
+    #status {
+      font-style: italic;
+      margin-top: 10px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Load Image Example</h1>
+  <button class="btn" onclick="loadImage()">Load Image</button>
+  <div id="status">Click the button to load an image.</div>
+  <img id="image" alt="Image will appear here">
+
+  <script>
+    function loadImage() {
+      const img = document.getElementById("image");
+      const status = document.getElementById("status");
+
+      // Show loading message
+      status.textContent = "Loading image...";
+      img.style.display = "none"; // hide while loading
+
+      // Create a new image object to preload
+      const tempImg = new Image();
+      tempImg.onload = function () {
+        img.src = tempImg.src;         // set the image source
+        img.style.display = "block";   // show the image
+        status.textContent = "Image loaded successfully!";
+      };
+      tempImg.onerror = function () {
+        status.textContent = "Failed to load image.";
+      };
+
+      // Start loading
+      tempImg.src = "image.jpeg"; // or your actual image path
+    }
+  </script>
+
+</body>
+</html>

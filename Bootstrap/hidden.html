@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap 3 Grid Example</title>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="row">
+      <div class="col-md-4 col-md-offset-4">
+        <div class="box">Offset (centered)</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 col-md-push-8">
+        <div class="box">Pushed Right</div>
+      </div>
+      <div class="col-md-8 col-md-pull-4">
+        <div class="box">Pulled Left</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-4 hidden-xs">
+        <div class="box">Hidden on XS</div>
+      </div>
+      <div class="col-sm-8">
+        <div class="box">Visible Always</div>
+      </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  </body>
+</html>
